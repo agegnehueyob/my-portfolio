@@ -543,6 +543,9 @@ modal.innerHTML = `
           <a id="modal-code" target="_blank" rel="noreferrer" class="btn-outline-custom py-2 px-3 text-decoration-none" style="font-size:0.82rem;">
             <i class="bi bi-github"></i> GitHub
           </a>
+          <span id="modal-code-pending" class="small text-muted me-1 d-none" style="font-family:var(--font-mono);font-size:0.72rem;">
+            Private repository
+          </span>
           <button type="button" class="modal-close btn btn-outline-secondary rounded-pill px-3 py-1 modal-close-action" style="font-size:0.82rem;">Close</button>
         </div>
       </div>
@@ -580,12 +583,26 @@ function openProjectModal(project) {
     $("modal-arch").textContent = project.architecture;
     $("modal-contrib").textContent = project.contribution;
     $("modal-tags").textContent = project.tags.join(" · ");
-    $("modal-code").href = project.codeUrl || "#";
-
     const hasDemo = Boolean(project.demoUrl);
+    const hasCode = Boolean(project.codeUrl);
+
     $("modal-demo").href = project.demoUrl || "#";
     $("modal-demo").classList.toggle("d-none", !hasDemo);
-    $("modal-demo-pending").classList.toggle("d-none", hasDemo);
+
+    $("modal-code").href = project.codeUrl || "#";
+    $("modal-code").classList.toggle("d-none", !hasCode);
+
+    const demoPending = $("modal-demo-pending");
+    const codePending = $("modal-code-pending");
+    if (!hasDemo && !hasCode) {
+        demoPending.textContent = "Live demo pending · Private repository";
+        demoPending.classList.remove("d-none");
+        codePending.classList.add("d-none");
+    } else {
+        demoPending.textContent = "Live demo pending deployment";
+        demoPending.classList.toggle("d-none", hasDemo);
+        codePending.classList.toggle("d-none", hasCode);
+    }
 
     setModal(true);
 }
