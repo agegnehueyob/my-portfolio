@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Vibrant curved background gradient -->
+    <linearGradient id="favBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <!-- Soft inner glow -->
+    <linearGradient id="highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Curved / Smooth Rounded Squircle Background -->
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="url(#favBg)" />
+  <rect x="4" y="4" width="120" height="60" rx="34" fill="url(#highlight)" />
+
+  <!-- Bold, Clean, Aesthetic Letter 'A' -->
+  <path
+    d="M 64 25 L 94 99 H 78.5 L 71.5 80 H 56.5 L 49.5 99 H 34 L 64 25 Z M 64 45.5 L 60.5 70 H 67.5 Z"
+    fill="#ffffff"
+    filter="drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25))"
+  />
+</svg>
