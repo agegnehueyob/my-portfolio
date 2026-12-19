@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Solid Black Background with Rounded Corners -->
-  <rect width="64" height="64" rx="14" fill="#000000" />
-
-  <!-- Bold Crisp White Letter 'A' -->
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M 28 14 H 36 L 52 50 H 44.5 L 39.6 39 H 24.4 L 19.5 50 H 12 Z M 32 22 L 37 33 H 27 Z" fill="#ffffff" />
-</svg>

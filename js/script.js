@@ -305,16 +305,30 @@ $$(".footer-back-to-top").forEach((el) =>
 // ---------- 2. Mobile drawer ----------
 const drawer = document.querySelector(".mobile-nav-drawer");
 const overlay = document.querySelector(".mobile-nav-overlay");
+const mobileToggleBtn = document.querySelector(".mobile-nav-toggle");
 
 function setDrawer(open) {
-  drawer?.classList.toggle("active", open);
-  overlay?.classList.toggle("active", open);
-  document.body.style.overflow = open ? "hidden" : "";
+  const isOpen = Boolean(open);
+  drawer?.classList.toggle("active", isOpen);
+  overlay?.classList.toggle("active", isOpen);
+  drawer?.setAttribute("aria-hidden", String(!isOpen));
+  mobileToggleBtn?.classList.toggle("is-open", isOpen);
+  mobileToggleBtn?.setAttribute("aria-expanded", String(isOpen));
+  mobileToggleBtn?.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu"
+  );
+  if (mobileToggleBtn) {
+    mobileToggleBtn.classList.toggle("bi-list", !isOpen);
+    mobileToggleBtn.classList.toggle("bi-x-lg", isOpen);
+  }
+  document.body.style.overflow = isOpen ? "hidden" : "";
 }
 
-document.querySelector(".mobile-nav-toggle")?.addEventListener("click", (e) => {
+mobileToggleBtn?.addEventListener("click", (e) => {
   e.preventDefault();
-  setDrawer(true);
+  const isCurrentlyOpen = drawer?.classList.contains("active");
+  setDrawer(!isCurrentlyOpen);
 });
 
 [
@@ -322,6 +336,12 @@ document.querySelector(".mobile-nav-toggle")?.addEventListener("click", (e) => {
   overlay,
   ...$$(".mobile-nav-drawer a"),
 ].forEach((el) => el?.addEventListener("click", () => setDrawer(false)));
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && drawer?.classList.contains("active")) {
+    setDrawer(false);
+  }
+});
 
 // ---------- 3. Hero typewriter ----------
 const typedTarget = document.querySelector(".hero-typed");
@@ -754,46 +774,44 @@ form?.addEventListener("submit", async (e) => {
   }
 });
 
-// ---------- 9. Verified Resume PDF Download ----------
-const RESUME_PDF_BASE64 = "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QWdlZ25laHUgRXlvYiAtIEZ1bGwtU3RhY2sgRGV2ZWxvcGVyIFJlc3VtZSkKZW5kb2JqCjE1IDAgb2JqCihBZ2VnbmVodSBFeW9iKQplbmRvYmoKMTYgMCBvYmoKKEZ1bGwtU3RhY2sgV2ViIERldmVsb3BlciwgU29sdXRpb24gRGVzaWduZXIgJiBDb21wdXRlciBFbmdpbmVlciBDVikKZW5kb2JqCjEwIDAgb2JqCjw8Ci9Qcm9kdWNlciAxMSAwIFIKL0NyZWF0b3IgMTIgMCBSCi9DcmVhdGlvbkRhdGUgMTMgMCBSCi9UaXRsZSAxNCAwIFIKL0F1dGhvciAxNSAwIFIKL1N1YmplY3QgMTYgMCBSCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvSGVsdmV0aWNhCi9TdWJ0eXBlIC9UeXBlMQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwo+PgplbmRvYmoKOCAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkCi9TdWJ0eXBlIC9UeXBlMQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwo+PgplbmRvYmoKNCAwIG9iago8PAo+PgplbmRvYmoKMyAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMSAwIFIKL05hbWVzIDIgMCBSCj4+CmVuZG9iagoxIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovQ291bnQgMQovS2lkcyBbNyAwIFJdCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9EZXN0cyA8PAogIC9OYW1lcyBbCl0KPj4KPj4KZW5kb2JqCnhyZWYKMCAxNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDQxNzIgMDAwMDAgbiAKMDAwMDAwNDIyOSAwMDAwMCBuIAowMDAwMDA0MTEwIDAwMDAwIG4gCjAwMDAwMDQwODkgMDAwMDAgbiAKMDAwMDAwMDI1NCAwMDAwMCBuIAowMDAwMDAwMTM3IDAwMDAwIG4gCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMzk4NyAwMDAwMCBuIAowMDAwMDAzODkwIDAwMDAwIG4gCjAwMDAwMDM3NjkgMDAwMDAgbiAKMDAwMDAwMzUwNCAwMDAwMCBuIAowMDAwMDAzNTI5IDAwMDAwIG4gCjAwMDAwMDM1NTQgMDAwMDAgbiAKMDAwMDAwMzU5MCAwMDAwMCBuIAowMDAwMDAzNjUyIDAwMDAwIG4gCjAwMDAwMDM2ODQgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSAxNwovUm9vdCAzIDAgUgovSW5mbyAxMCAwIFIKL0lEIFs8NDNhNjQ3OTRjYzdmZDk1M2M2NGIzN2NhZmM0ZmU3ZGM+IDw0M2E2NDc5NGNjN2ZkOTUzYzY0YjM3Y2FmYzRmZTdkYz5dCj4+CnN0YXJ0eHJlZgo0Mjc2CiUlRU9GCg==";
-
+// ---------- 9. Resume PDF Download (always serves actual ./resume.pdf file) ----------
 $$('a[href$="resume.pdf"]').forEach((link) => {
   link.addEventListener("click", async (e) => {
+    const href = link.getAttribute("href") || "./resume.pdf";
+
+    // On file:// or cross-origin, let the browser's native download attribute
+    // download the actual resume.pdf sitting in the project root folder.
+    if (window.location.protocol === "file:") {
+      return;
+    }
+
     e.preventDefault();
-    const triggerBlobDownload = (blob) => {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = SITE_CONFIG.resumeFilename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    };
-
-    if (window.location.protocol !== "file:") {
-      try {
-        const res = await fetch(link.getAttribute("href") || "./resume.pdf", {
-          cache: "no-store",
-        });
-        if (res.ok) {
-          const buf = await res.arrayBuffer();
-          const hdr = new TextDecoder("ascii").decode(buf.slice(0, 5));
-          if (hdr === "%PDF-") {
-            triggerBlobDownload(new Blob([buf], { type: "application/pdf" }));
-            return;
-          }
+    try {
+      const res = await fetch(href, { cache: "no-store" });
+      if (res.ok) {
+        const buf = await res.arrayBuffer();
+        const hdr = new TextDecoder("ascii").decode(buf.slice(0, 5));
+        if (hdr === "%PDF-") {
+          const url = URL.createObjectURL(new Blob([buf], { type: "application/pdf" }));
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = SITE_CONFIG.resumeFilename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          return;
         }
-      } catch {
-        // Fallback to embedded verified PDF binary
       }
+    } catch {
+      // Fall through to native anchor download of ./resume.pdf
     }
 
-    const raw = atob(RESUME_PDF_BASE64);
-    const bytes = new Uint8Array(raw.length);
-    for (let i = 0; i < raw.length; i++) {
-      bytes[i] = raw.charCodeAt(i);
-    }
-    triggerBlobDownload(new Blob([bytes], { type: "application/pdf" }));
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = SITE_CONFIG.resumeFilename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   });
 });
