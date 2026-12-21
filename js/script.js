@@ -142,7 +142,7 @@ const projects = [
         architecture:
             "React component architecture consuming TMDB API endpoints to render a dynamic hero banner, categorized movie and show rows, and trailer modal playback.",
         contribution:
-            "Implemented Hero Banner data fetching (Task T-10) to retrieve Netflix Originals from the TMDB API on component mount, randomly select a featured title, and manage showcase state.",
+            "Implemented Hero Banner data fetching to retrieve Netflix Originals from the TMDB API on component mount, randomly select a featured title, and manage showcase state.",
         tags: ["React", "JS", "CSS3", "TMDB API"],
         demoUrl: "https://netflix-clone-project-demo.vercel.app/",
         codeUrl: "https://github.com/selamkebu/netflix-clone-project",
